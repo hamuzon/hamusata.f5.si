@@ -339,7 +339,7 @@ Please visit the [Home Page](https://hamusata.f5.si/) for main content.`;
       '</.well-known/openid-configuration>; rel="openid-configuration"',
       '</.well-known/oauth-authorization-server>; rel="oauth-authorization-server"',
       '</.well-known/oauth-protected-resource>; rel="oauth-protected-resource"',
-      '<https://fonts.googleapis.com/css2?family=Potta+One&display=swap>; rel="preload"; as="style"'
+      '<https://fonts.googleapis.com/css2?family=Potta+One&display=optional>; rel="preload"; as="style"'
     ].join(", "));
     
     const existingVary = newHeaders.get("Vary");
