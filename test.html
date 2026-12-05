@@ -5,300 +5,221 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title data-lang="title">HAMUSATA – ホームページ</title>
+  <meta name="description" content="HAMUSATA.f5.si のホームページです / This is the homepage of HAMUSATA.f5.si" />
 
-  <link rel="icon" href="https://hamusata.f5.si/favicon.ico" sizes="any">
-  <link rel="icon" href="https://hamusata.f5.si/icon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="https://hamusata.f5.si/icon.png">
-
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icon.png">
   <link rel="manifest" href="/manifest.json" />
 
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;600;700&family=DM+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/test-portfolio.css" />
 
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Potta+One&display=swap" rel="stylesheet" />
-
-  <link rel="stylesheet" href="css/style.css" />
-  <link rel="stylesheet" href="css/mobile-menu.css" />
-
-  <!-- テーマフリッカー防止: DOMContentLoaded前にクラスを設定 -->
   <script>
-    (function () {
-      var tp = new URLSearchParams(window.location.search).get('theme');
-      var theme = (tp === 'dark' || tp === 'light') ? tp
-        : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    (() => {
+      const params = new URLSearchParams(location.search);
+      const requested = params.get("theme");
+      const theme = requested === "dark" || requested === "light"
+        ? requested
+        : (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
       document.documentElement.className = theme;
     })();
   </script>
-
-  <link rel="stylesheet" href="css/dark.css" media="(prefers-color-scheme: dark)" />
-  <link rel="stylesheet" href="css/light.css" media="(prefers-color-scheme: light)" />
-
-  <meta name="description" content="HAMUSATA.f5.si のホームページです / This is the homepage of HAMUSATA.f5.si" />
-  <meta property="og:title" content="HAMUSATA – ホームページ" />
-  <meta property="og:description" content="HAMUSATA.f5.si のホームページです / This is the homepage of HAMUSATA.f5.si" />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://hamusata.f5.si" />
-  <meta property="og:image" content="https://hamusata.f5.si/logo.webp" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="HAMUSATA – ホームページ" />
-  <meta name="twitter:description" content="HAMUSATA.f5.si のホームページです / This is the homepage of HAMUSATA.f5.si" />
-  <meta name="twitter:image" content="https://hamusata.f5.si/logo.webp" />
-
-  <style>
-    #lang-switch {
-      position: fixed;
-      top: 16px;
-      left: 16px;
-      padding: 0.5rem 1rem;
-      font-size: 0.95rem;
-      border-radius: 12px;
-      border: 1px solid rgba(0, 0, 0, 0.2);
-      background: rgba(255, 255, 255, 0.15);
-      -webkit-backdrop-filter: blur(16px);
-      backdrop-filter: blur(16px);
-      cursor: pointer;
-      z-index: 1001;
-      transition: all 0.18s ease;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
-      line-height: 1;
-    }
-
-    html.dark #lang-switch {
-      background: rgba(0, 0, 0, 0.35);
-      color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      box-shadow: 0 4px 12px rgba(255, 255, 255, 0.06);
-    }
-
-    #lang-switch:hover {
-      transform: scale(1.05);
-      background: rgba(0, 188, 212, 0.18);
-    }
-
-    .nav-github-link {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .nav-github-icon {
-      width: 20px;
-      height: 20px;
-      background-color: #222;
-      border-radius: 50%;
-      padding: 2px;
-    }
-  </style>
 </head>
 
-<body>
-
-  <button id="lang-switch" aria-label="言語切替 / Language switch">🌐 English</button>
-
-  <header>
-    <a href="index.html" id="home" class="banner-link" aria-label="HAMUSATA ホームへ移動">
-      <img src="hamusata_399-120.webp" alt="hamusata home banner" width="399" height="120" loading="lazy"
-        decoding="async">
+<body class="cute-page">
+  <header class="cute-header">
+    <a class="brand" href="#top" aria-label="HAMUSATA ホームへ移動">
+      <img src="/icon_120.webp" alt="" width="44" height="44">
+      <span>HAMUSATA</span>
     </a>
 
-    <button id="menu-toggle" aria-label="メニューを開く" aria-expanded="false">
-      <span></span><span></span><span></span>
-    </button>
-
-    <nav id="mobile-menu" aria-label="Main navigation">
-      <ul>
-        <li><a href="#home" data-lang="nav_home" class="nav-home">ホーム</a></li>
-        <li><a href="#profile" data-lang="nav_profile">自己紹介</a></li>
-        <li><a href="#portfolio" data-lang="nav_portfolio">ポートフォリオ</a></li>
-        <li><a href="#random" data-lang="nav_random">ランダム作品</a></li>
-        <li><a href="#status" data-lang="nav_status">サービス稼働状況</a></li>
-        <li><a href="#mutual-links" data-lang="nav_links">相互リンク</a></li>
-        <li><a href="#sns" data-lang="nav_sns">SNSリンク</a></li>
-        <li><a href="terms.html" data-lang="nav_terms">利用規約・プライバシーポリシー</a></li>
-        <li>
-          <a href="https://github.com/hamuzon/hamusata.f5.si" target="_blank" rel="noopener noreferrer"
-            class="nav-github-link">
-            <img src="https://github.githubassets.com/images/modules/logos_page/GitHub-Mark.png" alt="GitHub"
-              class="nav-github-icon">
-            <span data-lang="nav_github">site-Code-GitHub</span>
-          </a>
-        </li>
-      </ul>
+    <nav class="cute-nav" aria-label="ページ内ナビゲーション">
+      <a href="#profile" data-lang="nav_profile">ABOUT</a>
+      <a href="#portfolio" data-lang="nav_portfolio">WORKS</a>
+      <a href="#links" data-lang="nav_sns">LINKS</a>
     </nav>
-    <div id="menu-overlay"></div>
   </header>
 
-  <main>
-    <h1 data-lang="page_title">HAMUSATA ホームページ</h1>
-    <section id="profile">
-      <div class="profile">
-        <h2 data-lang="profile_title">自己紹介</h2>
+  <main id="top" class="cute-main">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <p class="eyebrow">WEB CREATOR / INTERNET FRIEND</p>
+        <h1 id="page-title" data-lang="page_title">こんにちは、<span>hamusata</span>です。</h1>
+        <p class="intro" data-lang="profile_p1">webサイトを作ったり、ネットの海で過ごしたりしています。</p>
+
+        <div class="hero-actions">
+          <a class="primary-action" href="#portfolio">制作したものを見る <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+
+    </section>
+
+    <section class="profile-section" id="profile" aria-labelledby="profile-title">
+      <div class="section-title">
+        <p>PROFILE</p>
+        <h2 id="profile-title" data-lang="profile_title">自己紹介</h2>
+      </div>
+      <div class="profile-content">
         <p data-lang="profile_p1">こんにちは、hamusataです。webサイトを作ったりネットをしてるネットの海の住民。</p>
-        <!-- <p data-lang="profile_p2">ハムスターを飼っています。</p> -->
         <p data-lang="profile_p2_main_1">ハムスターが好きな人です</p>
         <p data-lang="profile_p3">ネットの海でプログラミングしたりネットしたりして過ごしてます。</p>
       </div>
     </section>
 
-    <section id="portfolio">
-      <h2 data-lang="portfolio_title">ポートフォリオリンク集</h2>
-      <div class="works">
+    <section class="works-section" id="portfolio" aria-labelledby="works-title">
+      <div class="section-title">
+        <p>PROJECTS</p>
+        <h2 id="works-title" data-lang="portfolio_title">ポートフォリオリンク集</h2>
+      </div>
 
-        <div class="work-card">
-          <img src="https://hamusata.f5.si/icon.webp" alt="HAMUSATA icon" loading="lazy" decoding="async">
-          <h3 data-lang="w_main_title">HAMUSATA – ホームページ</h3>
-          <p data-lang="w_main_desc">メインのポータルリンク。色々なものをまとめています。</p>
-          <a href="https://home.hamusata.f5.si" data-lang="link_view">見る</a>
-        </div>
+      <div class="works-grid">
+        <article class="work-card featured">
+          <div class="card-icon"><img src="/icon.webp" alt="" loading="lazy"></div>
+          <div>
+            <p class="card-label">PORTAL</p>
+            <h3 data-lang="w_main_title">HAMUSATA – ホームページ</h3>
+            <p data-lang="w_main_desc">メインのポータルリンク。色々なものをまとめています。</p>
+          </div>
+          <a href="https://home.hamusata.f5.si" data-lang="link_view">見る <span>↗</span></a>
+        </article>
 
-        <div class="work-card">
-          <img src="https://hamusata.f5.si/icon.webp" alt="GitHub Pages icon" loading="lazy" decoding="async">
-          <h3 data-lang="w_github_pages_title">GitHub版 – ホームページ</h3>
-          <p data-lang="w_github_pages_desc">GitHub Pages 版ホームページ。</p>
-          <a href="https://hamuzon.github.io" data-lang="link_view">見る</a>
-        </div>
+        <article class="work-card">
+          <div class="card-icon"><img src="/icon.webp" alt="" loading="lazy"></div>
+          <div>
+            <p class="card-label">GITHUB PAGES</p>
+            <h3 data-lang="w_github_pages_title">GitHub版 – ホームページ</h3>
+            <p data-lang="w_github_pages_desc">GitHub Pages 版ホームページ。</p>
+          </div>
+          <a href="https://hamuzon.github.io" data-lang="link_view">見る <span>↗</span></a>
+        </article>
 
-        <div class="work-card">
-          <img src="https://hamusata.f5.si/icon.webp" alt="hamuzon icon" loading="lazy" decoding="async">
-          <h3 data-lang="w_hamuzon_title">hamuzon – ホームページ</h3>
-          <p data-lang="w_hamuzon_desc">hamuzon-jp.f5.si のホームページ・リンクポータル版 (fc2の一部コピーサイト)</p>
-          <a href="https://hamuzon-jp.f5.si/" data-lang="link_view">見る</a>
-        </div>
+        <article class="work-card">
+          <div class="card-icon"><img src="/icon.webp" alt="" loading="lazy"></div>
+          <div>
+            <p class="card-label">PORTAL</p>
+            <h3 data-lang="w_hamuzon_title">hamuzon – ホームページ</h3>
+            <p data-lang="w_hamuzon_desc">hamuzon-jp.f5.si のホームページ・リンクポータル版 (fc2の一部コピーサイト)</p>
+          </div>
+          <a href="https://hamuzon-jp.f5.si/" data-lang="link_view">見る <span>↗</span></a>
+        </article>
 
-        <div class="work-card">
-          <img src="https://hamusata.f5.si/icon.webp" alt="hamuzon FC2 icon" loading="lazy" decoding="async">
-          <h3 data-lang="w_fc2_title">hamuzon (FC2)系 – ホームページ</h3>
-          <p data-lang="w_fc2_desc">FC2版ホームページ。いろんなコードやコンテンツがあります。</p>
-          <a href="https://hamuzon.web.fc2.com/" data-lang="link_view">見る</a>
-        </div>
+        <article class="work-card">
+          <div class="card-icon"><img src="/icon.webp" alt="" loading="lazy"></div>
+          <div>
+            <p class="card-label">FC2</p>
+            <h3 data-lang="w_fc2_title">hamuzon (FC2)系 – ホームページ</h3>
+            <p data-lang="w_fc2_desc">FC2版ホームページ。いろんなコードやコンテンツがあります。</p>
+          </div>
+          <a href="https://hamuzon.web.fc2.com/" data-lang="link_view">見る <span>↗</span></a>
+        </article>
 
-        <div class="work-card">
-          <img src="https://hamusata.f5.si/icon.webp" alt="link-s icon" loading="lazy" decoding="async">
-          <h3 data-lang="w_link_s_title">link-s.f5.si – ショートカットリンクサービス</h3>
-          <p data-lang="w_link_s_desc">短縮URL・ショートカットリンクサービス。</p>
-          <a href="https://link-s.f5.si" data-lang="link_view">見る</a>
-        </div>
+        <article class="work-card">
+          <div class="card-icon"><img src="/icon.webp" alt="" loading="lazy"></div>
+          <div>
+            <p class="card-label">SERVICE</p>
+            <h3 data-lang="w_link_s_title">link-s.f5.si – ショートカットリンクサービス</h3>
+            <p data-lang="w_link_s_desc">短縮URL・ショートカットリンクサービス。</p>
+          </div>
+          <a href="https://link-s.f5.si" data-lang="link_view">見る <span>↗</span></a>
+        </article>
 
-        <div class="work-card">
-          <img src="https://hamusata.f5.si/icon.webp" alt="go.link-s icon" loading="lazy" decoding="async">
-          <h3 data-lang="w_go_link_title">go.link-s.f5.si – カスタムパス対応版</h3>
-          <p data-lang="w_go_link_desc">任意のパスで短縮リンクを作れるカスタムリンクサービス。</p>
-          <a href="https://go.link-s.f5.si" data-lang="link_view">見る</a>
-        </div>
+        <article class="work-card">
+          <div class="card-icon"><img src="/icon.webp" alt="" loading="lazy"></div>
+          <div>
+            <p class="card-label">CUSTOM SERVICE</p>
+            <h3 data-lang="w_go_link_title">go.link-s.f5.si – カスタムパス対応版</h3>
+            <p data-lang="w_go_link_desc">任意のパスで短縮リンクを作れるカスタムリンクサービス。</p>
+          </div>
+          <a href="https://go.link-s.f5.si" data-lang="link_view">見る <span>↗</span></a>
+        </article>
 
-        <div class="work-card">
-          <img src="https://hamusata.f5.si/icon.webp" alt="pw.link-s icon" loading="lazy" decoding="async">
-          <h3 data-lang="w_pw_title">pw.link-s.f5.si – パスワード生成サービス</h3>
-          <p data-lang="w_pw_desc">APIベースのパスワード生成サービス。ログ保存等は一切ありません。</p>
-          <a href="https://pw.link-s.f5.si" data-lang="link_view">見る</a>
-          <p class="note" data-lang="pw_note">※リダイレクトがうまくできない場合はこちらを利用してください。</p>
-          <a href="https://password-create.link-s.f5.si/" data-lang="link_noapi">APIなし版</a>
-        </div>
+        <article class="work-card">
+          <div class="card-icon"><img src="/icon.webp" alt="" loading="lazy"></div>
+          <div>
+            <p class="card-label">PASSWORD</p>
+            <h3 data-lang="w_pw_title">pw.link-s.f5.si – パスワード生成サービス</h3>
+            <p data-lang="w_pw_desc">APIベースのパスワード生成サービス。ログ保存等は一切ありません。</p>
+            <p class="note" data-lang="pw_note">※リダイレクトがうまくできない場合はこちらを利用してください。</p>
+          </div>
+          <div class="card-actions">
+            <a href="https://pw.link-s.f5.si" data-lang="link_view">見る <span>↗</span></a>
+            <a href="https://password-create.link-s.f5.si/" data-lang="link_noapi">APIなし版</a>
+          </div>
+        </article>
 
-        <div class="work-card">
-          <img src="https://hamusata.f5.si/icon.webp" alt="www.link-s icon" loading="lazy" decoding="async">
-          <h3 data-lang="w_www_title">www.link-s.f5.si</h3>
-          <p data-lang="w_www_desc">リンクのメイン機能はショートカットリンクサービスのlink-s.f5.si 系列作品集一覧。</p>
-          <a href="https://www.link-s.f5.si/" data-lang="link_view">見る</a>
-        </div>
-
-        <div class="work-card">
-          <img src="https://hamusata.f5.si/icon.webp" alt="利用規約 icon" loading="lazy" decoding="async">
-          <h3 data-lang="w_terms_title">利用規約・プライバシーポリシー</h3>
-          <p data-lang="w_terms_desc">サイト利用規約とプライバシーポリシーの確認はこちら。</p>
-          <a href="terms.html" data-lang="link_view">確認する</a>
-        </div>
+        <article class="work-card">
+          <div class="card-icon"><img src="/icon.webp" alt="" loading="lazy"></div>
+          <div>
+            <p class="card-label">WORKS</p>
+            <h3 data-lang="w_www_title">www.link-s.f5.si</h3>
+            <p data-lang="w_www_desc">リンクのメイン機能はショートカットリンクサービスのlink-s.f5.si 系列作品集一覧。</p>
+          </div>
+          <a href="https://www.link-s.f5.si/" data-lang="link_view">見る <span>↗</span></a>
+        </article>
+        <article class="work-card">
+          <div class="card-icon"><img src="/icon.webp" alt="" loading="lazy"></div>
+          <div>
+            <p class="card-label">INFORMATION</p>
+            <h3 data-lang="w_terms_title">利用規約・プライバシーポリシー</h3>
+            <p data-lang="w_terms_desc">サイト利用規約とプライバシーポリシーの確認はこちら。</p>
+          </div>
+          <a href="/terms-and-privacy.html" data-lang="link_view">確認する <span>↗</span></a>
+        </article>
 
       </div>
     </section>
 
-    <section id="random">
-      <h2 data-lang="random_title">ランダム作品</h2>
-      <div class="works">
-        <div class="work-card">
-          <img src="https://hamusata.f5.si/icon.webp" alt="ランダム作品 icon" loading="lazy" decoding="async">
-          <h3 data-lang="random_card_title">ランダム作品</h3>
+    <section class="utility-section" aria-label="その他のリンク">
+      <div class="utility-item" id="random">
+        <h2 data-lang="random_title">ランダム作品</h2>
+        <article class="utility-card">
           <p data-lang="random_card_desc">作品をランダムに開くボタンです。</p>
-          <a href="./random/" data-lang="link_open">開く</a>
-        </div>
+          <a class="utility-link" href="/random/" data-lang="link_open">開く ↗</a>
+        </article>
       </div>
-    </section>
 
-    <section id="status">
-      <h2 data-lang="status_title">サービス稼働状況 / Status Page</h2>
-      <div class="works">
-        <div class="work-card">
-          <img src="https://hamusata.f5.si/icon.webp" alt="Status icon" loading="lazy" decoding="async">
-          <h3 data-lang="status_card_title">サービス稼働状況</h3>
-          <p data-lang="status_note">セキュリティ設定変更などにより、監視ツールがサイトにアクセスできず落ちた判定となる場合があります。実際の状態と異なる可能性がありますので、参考としてご確認ください。
-          </p>
-          <a href="https://stats.uptimerobot.com/tT7bs2uEHa" data-lang="link_view">稼働状況を見る</a>
-        </div>
+      <div class="utility-item" id="status">
+        <h2 data-lang="status_title">サービス稼働状況 / Status Page</h2>
+        <article class="utility-card">
+          <p data-lang="status_note">セキュリティ設定変更などにより、監視ツールがサイトにアクセスできず落ちた判定となる場合があります。実際の状態と異なる可能性がありますので、参考としてご確認ください。</p>
+          <a class="utility-link" href="https://stats.uptimerobot.com/tT7bs2uEHa" data-lang="link_view">稼働状況を見る ↗</a>
+        </article>
       </div>
-    </section>
 
-    <section id="mutual-links">
-      <h2 data-lang="mutual_title">相互リンク / Mutual Links</h2>
-      <div class="works">
-        <div class="work-card">
-          <img src="https://hamusata.f5.si/icon.webp" alt="Mutual Links icon" loading="lazy" decoding="async">
-          <h3 data-lang="mutual_card_title">相互リンクページ</h3>
+      <div class="utility-item" id="mutual-links">
+        <h2 data-lang="mutual_title">相互リンク / Mutual Links</h2>
+        <article class="utility-card">
           <p data-lang="mutual_card_desc">こちらをクリックすると相互リンクページに移動します。</p>
-          <a href="./links/" data-lang="link_open">開く</a>
-        </div>
+          <a class="utility-link" href="/links/" data-lang="link_open">開く ↗</a>
+        </article>
       </div>
     </section>
 
-    <section id="sns">
-      <h2 data-lang="sns_title">SNSリンク</h2>
-      <div class="works">
-
-        <div class="work-card">
-          <img src="https://hamusata.f5.si/icon_120.webp" alt="Scratch icon" loading="lazy" decoding="async">
-          <h3 data-lang="sns_scratch1_title">Scratch</h3>
-          <p data-lang="sns_scratch1_desc">hamusataアカウント</p>
-          <a href="/scratch-1" target="_blank" rel="noopener noreferrer" data-lang="link_view">見る</a>
-        </div>
-
-        <div class="work-card">
-          <img src="https://hamusata.f5.si/icon_120.webp" alt="Scratch icon" loading="lazy" decoding="async">
-          <h3 data-lang="sns_scratch2_title">Scratch</h3>
-          <p data-lang="sns_scratch2_desc">hamuzonアカウント</p>
-          <a href="/scratch-2" target="_blank" rel="noopener noreferrer" data-lang="link_view">見る</a>
-        </div>
-
-        <div class="work-card">
-          <img src="https://github.githubassets.com/images/modules/logos_page/GitHub-Mark.png" alt="GitHub icon" loading="lazy" decoding="async">
-          <h3 data-lang="sns_github_title">GitHub</h3>
-          <p data-lang="sns_github_desc">GitHubアカウント</p>
-          <a href="/github" target="_blank" rel="noopener noreferrer" data-lang="link_view">見る</a>
-        </div>
-
-        <div class="work-card">
-          <img src="https://hamusata.f5.si/Image/sns/bluesky_media_kit_logo_transparent_2.svg" alt="Bluesky icon" loading="lazy" decoding="async">
-          <h3 data-lang="sns_bsky_title">Bluesky</h3>
-          <p data-lang="sns_bsky_desc">Blueskyアカウント</p>
-          <a href="/bluesky" target="_blank" rel="noopener noreferrer" data-lang="link_view">見る</a>
-        </div>
-
-        <div class="work-card">
-          <img src="https://hamusata.f5.si/Image/sns/x_logo.svg" alt="Twitter(X) icon" loading="lazy" decoding="async">
-          <h3 data-lang="sns_x_title">Twitter (X)</h3>
-          <p data-lang="sns_x_desc">@hamu_sata アカウント</p>
-          <a href="https://x.com/hamu_sata" data-lang="link_view">見る</a>
-        </div>
-
+    <section class="links-section" id="links" aria-labelledby="links-title">
+      <div class="section-title">
+        <p>SOCIAL</p>
+        <h2 id="links-title" data-lang="sns_title">SNSリンク</h2>
+      </div>
+      <div class="social-links">
+        <a href="/scratch-1" target="_blank" rel="noopener noreferrer"><img src="/icon_120.webp" alt="">Scratch <span>↗</span></a>
+        <a href="/scratch-2" target="_blank" rel="noopener noreferrer"><img src="/icon_120.webp" alt="">Scratch (hamuzon) <span>↗</span></a>
+        <a href="/github" target="_blank" rel="noopener noreferrer"><img src="/Image/sns/GitHub_Invertocat_Black.png" alt="">GitHub <span>↗</span></a>
+        <a href="/bluesky" target="_blank" rel="noopener noreferrer"><img src="/Image/sns/bluesky_media_kit_logo_transparent_2.svg" alt="">Bluesky <span>↗</span></a>
+        <a href="/x" target="_blank" rel="noopener noreferrer"><img src="/Image/sns/x_logo.svg" alt="">Twitter (X) <span>↗</span></a>
       </div>
     </section>
   </main>
 
-  <footer>
-    &copy; <span id="year"></span> <a href="https://github.com/hamuzon">@hamuzon / @hamusata</a> – <span
-      data-lang="footer_reserved">All rights reserved.</span>
+  <footer class="cute-footer">
+    <span>&copy; <span id="year"></span> <a href="https://github.com/hamuzon">@hamuzon / @hamusata</a></span>
+    <span data-lang="footer_reserved">All rights reserved.</span>
   </footer>
 
-  <script src="js/script.js" defer></script>
-  <script src="js/lang-switch.js" defer></script>
-
+  <script src="/js/script.js" defer></script>
+  <script src="/js/lang-switch.js" defer></script>
 </body>
 
 </html>
