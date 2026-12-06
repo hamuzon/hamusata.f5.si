@@ -15,7 +15,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
 
-  <!-- テーマフリッカー防止 -->
   <script>
     (function () {
       var tp = new URLSearchParams(window.location.search).get('theme');
@@ -94,7 +93,6 @@
       color: inherit;
     }
 
-    /* Header */
     .site-header {
       position: sticky;
       top: 0;
@@ -216,7 +214,6 @@
       color: var(--text);
     }
 
-    /* Main Layout */
     main {
       max-width: 920px;
       margin: 0 auto;
@@ -226,7 +223,6 @@
       gap: 56px;
     }
 
-    /* Profile / Hero */
     .profile-section {
       display: flex;
       flex-direction: column;
@@ -317,7 +313,6 @@
       background: var(--surface-subtle);
     }
 
-    /* Section Headings */
     .section-title {
       font-size: 1.15rem;
       font-weight: 700;
@@ -327,7 +322,6 @@
       border-bottom: 1px solid var(--border);
     }
 
-    /* Works Grid */
     .works-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -417,14 +411,12 @@
       font-size: 0.8em;
     }
 
-    /* Utility 3-col */
     .utility-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 12px;
     }
 
-    /* SNS Compact Row */
     .sns-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
@@ -451,7 +443,6 @@
       margin-top: 2px;
     }
 
-    /* Footer */
     footer {
       max-width: 920px;
       margin: 0 auto;
@@ -481,7 +472,6 @@
       gap: 16px;
     }
 
-    /* Responsive */
     @media (max-width: 768px) {
       .nav-links { display: none; }
       .mobile-menu-btn { display: inline-flex; }
@@ -534,7 +524,6 @@
   </header>
 
   <main>
-    <!-- Profile -->
     <section id="profile" class="profile-section">
       <div class="profile-top">
         <div class="profile-id">
@@ -563,7 +552,6 @@
       </div>
     </section>
 
-    <!-- Portfolio -->
     <section id="portfolio">
       <h2 class="section-title" data-lang="portfolio_title">ポートフォリオリンク集</h2>
       <div class="works-grid">
@@ -690,7 +678,6 @@
       </div>
     </section>
 
-    <!-- Other -->
     <section>
       <h2 class="section-title">その他 / Others</h2>
       <div class="utility-grid">
@@ -735,7 +722,6 @@
       </div>
     </section>
 
-    <!-- SNS -->
     <section id="sns">
       <h2 class="section-title" data-lang="sns_title">SNSリンク</h2>
       <div class="sns-grid">
