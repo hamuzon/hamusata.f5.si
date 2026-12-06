@@ -78,6 +78,8 @@
     "sns_bsky_desc": "Blueskyアカウント",
     "sns_x_title": "Twitter (X)",
     "sns_x_desc": "@hamu_sata アカウント",
+    "sns_karotter_title": "Karotter",
+    "sns_karotter_desc": "Karotterアカウント",
 
     "footer_reserved": "All rights reserved."
   },
@@ -161,6 +163,8 @@
     "sns_bsky_desc": "Bluesky account",
     "sns_x_title": "Twitter (X)",
     "sns_x_desc": "@hamu_sata account",
+    "sns_karotter_title": "Karotter",
+    "sns_karotter_desc": "Karotter account",
 
     "footer_reserved": "All rights reserved."
   }
