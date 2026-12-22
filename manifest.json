@@ -85,13 +85,6 @@
       "label": "HAMUSATA ホームページ（PC表示）"
     },
     {
-      "src": "/screenshots/links-wide.png",
-      "sizes": "1280x720",
-      "type": "image/png",
-      "form_factor": "wide",
-      "label": "相互リンクページ（PC表示）"
-    },
-    {
       "src": "/screenshots/home-narrow.png",
       "sizes": "720x1280",
       "type": "image/png",
@@ -99,11 +92,32 @@
       "label": "HAMUSATA ホームページ（スマートフォン表示）"
     },
     {
+      "src": "/screenshots/links-wide.png",
+      "sizes": "1280x720",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "相互リンクページ（PC表示）"
+    },
+    {
       "src": "/screenshots/links-narrow.png",
       "sizes": "720x1280",
       "type": "image/png",
       "form_factor": "narrow",
       "label": "相互リンクページ（スマートフォン表示）"
+    },
+    {
+      "src": "/screenshots/random-wide.png",
+      "sizes": "1280x720",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "作品ランダムリンク（PC表示）"
+    },
+    {
+      "src": "/screenshots/random-narrow.png",
+      "sizes": "720x1280",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "作品ランダムリンク（スマートフォン表示）"
     }
   ]
 }
